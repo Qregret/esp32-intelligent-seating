@@ -1,0 +1,21 @@
+﻿node_modules/
+dist/
+.idea/
+target/
+__pycache__/
+*.class
+.DS_Store
+
+*.log
+.runtime/
+
+.env*
+!.env.example
+*.zip
+*.tgz
+
+# Local/runtime database exports may contain device and user records.
+backend/railway.sql
+frontend/database/esp32.sql
+frontend/vercel.json
+

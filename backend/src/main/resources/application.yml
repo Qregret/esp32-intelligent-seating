@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQLHOST:127.0.0.1}:${MYSQLPORT:3306}/${MYSQLDATABASE:esp32}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${MYSQLUSER:root}
+    password: ${MYSQLPASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+app:
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:5173
+      - http://localhost:5174
+    allowed-origin-patterns:
+      - http://localhost:*
+      - http://127.0.0.1:*
+  mqtt:
+    enabled: true
+    broker-url: ${MQTT_BROKER_URL:tcp://127.0.0.1:1883}
+    client-id: ${MQTT_CLIENT_ID:smartlab-backend}
+    username: ${MQTT_USERNAME:}
+    password: ${MQTT_PASSWORD:}
+    clean-session: true
+    automatic-reconnect: false
+    connection-timeout-seconds: 10
+    keep-alive-seconds: 20
+    qos: 0
+    reconnect-delay-ms: 15000
+    environment-topic: smartlab/environment/readings
+    seat-topic: smartlab/seats/state
+    seat-command-topic-prefix: smartlab/seats/commands
+  esp32cam:
+    face-service-url: http://127.0.0.1:5000   # Python face microservice address.
+    auth-token-ttl-seconds: 120
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+server:
+  port: 8080
